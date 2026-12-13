@@ -54,6 +54,8 @@ pipeline {
                             file(credentialsId:'gc-frontend-env', variable:'FRONTEND_ENV_FILE'),
                             file(credentialsId:'gc-backend-env', variable:'BACKEND_ENV_FILE')
                         ]) {
+                        sh 'cp $FRONTEND_ENV_FILE ./Geocipher-frontend/.env'
+                        sh 'cp $BACKEND_ENV_FILE ./Geocipher-backend/.env'
                         sh 'docker compose up -d --build'
                     }
             }
