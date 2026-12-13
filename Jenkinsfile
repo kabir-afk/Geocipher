@@ -1,23 +1,23 @@
-pipeline{
-    agent any;
+pipeline {
+    agent any
     options {
         // This is required if you want to clean before build
         skipDefaultCheckout(true)
     }
-    stages{
-        stage("Code clone"){
-            steps{
-                git url: "https://github.com/kabir-afk/Geocipher.git", branch: "main"
-                dir('Geocipher-frontend'){
-                    git url: "https://github.com/kabir-afk/Geocipher-frontend.git", branch: "main"
+    stages {
+        stage('Code clone') {
+            steps {
+                git url: 'https://github.com/kabir-afk/Geocipher.git', branch: 'main'
+                dir('Geocipher-frontend') {
+                    git url: 'https://github.com/kabir-afk/Geocipher-frontend.git', branch: 'main'
                 }
-                dir('Geocipher-backend'){
-                    git url: "https://github.com/kabir-afk/Geocipher-backend.git", branch: "main"
+                dir('Geocipher-backend') {
+                    git url: 'https://github.com/kabir-afk/Geocipher-backend.git', branch: 'main'
                 }
             }
         }
-        stage("Build"){
-            steps{
+        stage('Build') {
+            steps {
                 dir('Geocipher-backend') {
                     sh 'docker build -t gc-backend:v2 .'
                 }
@@ -26,18 +26,18 @@ pipeline{
                 }
             }
         }
-        stage("Test"){
-            steps{
-               echo "performing tests . . ." 
+        stage('Test') {
+            steps {
+                echo 'performing tests . . .'
             }
         }
-        stage("Push to docker hub"){
-            steps{
+        stage('Push to docker hub') {
+            steps {
                 withCredentials([usernamePassword(
-                        credentialsId:"dockerHubCreds",
-                        usernameVariable:"dockerHubUsername",
-                        passwordVariable:"dockerHubPassword",
-                    )]){
+                        credentialsId:'dockerHubCreds',
+                        usernameVariable:'dockerHubUsername',
+                        passwordVariable:'dockerHubPassword',
+                    )]) {
                         sh "docker login -u ${env.dockerHubUsername} -p ${env.dockerHubPassword}"
 
                         sh "docker image tag gc-backend:v2  ${env.dockerHubUsername}/gc-backend:v2"
@@ -48,20 +48,18 @@ pipeline{
                 }
             }
         }
-        stage("Deploy"){
-            steps{
-
-                    withCredentials([file(
-                        credentialsId:'gc-backend-env',
-                        variable:'BACKEND_ENV_FILE'
-                    )]){
-                        sh "docker compose up -d --build"
+        stage('Deploy') {
+            steps {
+                    withCredentials([
+                            file(credentialsId:'gc-frontend-env', variable:'FRONTEND_ENV_FILE'),
+                            file(credentialsId:'gc-backend-env', variable:'BACKEND_ENV_FILE')
+                        ]) {
+                        sh 'docker compose up -d --build'
                     }
-                
             }
         }
     }
-      post {
+    post {
         // Clean after build
         always {
             cleanWs(cleanWhenNotBuilt: false,
