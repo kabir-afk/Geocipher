@@ -54,9 +54,10 @@ pipeline {
                             file(credentialsId:'gc-frontend-env', variable:'FRONTEND_ENV_FILE'),
                             file(credentialsId:'gc-backend-env', variable:'BACKEND_ENV_FILE')
                         ]) {
-                        sh 'cp $FRONTEND_ENV_FILE ./Geocipher-frontend/.env'
-                        sh 'cp $BACKEND_ENV_FILE ./Geocipher-backend/.env'
-                        sh 'docker compose up -d --build'
+                        sh 'cp -f --remove-destination "$FRONTEND_ENV_FILE" ./Geocipher-frontend/.env'
+                        sh 'cp -f --remove-destination "$BACKEND_ENV_FILE" ./Geocipher-backend/.env'
+
+                        sh "docker compose -f 'compose.yml' -f 'compose.dev.yml' up -d"
                     }
             }
         }
