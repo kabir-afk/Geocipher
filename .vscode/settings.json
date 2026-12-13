@@ -1,0 +1,10 @@
+{
+  "files.associations": {
+    "Jenkinsfile*": "groovy",
+    "*.jenkinsfile": "groovy"
+  },
+  "[groovy]": {
+    "editor.defaultFormatter": "NicolasVuillamy.vscode-groovy-lint",
+    "editor.formatOnSave": true
+  }
+}
