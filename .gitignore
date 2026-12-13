@@ -1,0 +1,8 @@
+.terraform/
+*.tfstate*
+*.pem
+*.key
+id_rsa
+id_ed25519
+terraform-key-ec2
+*.pub
