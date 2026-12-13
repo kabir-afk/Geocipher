@@ -1,27 +1,15 @@
 services:
   frontend:
-    build:
-      context: ./Geocipher-frontend
     container_name: frontend
-    env_file:
-      - ./Geocipher-frontend/.env
     networks:
       - geocipher-net
-    ports:
-      - "5173:5173"
     depends_on:
       - backend
 
   backend:
-    build:
-      context: ./Geocipher-backend
     container_name: backend
-    env_file:
-      - ./Geocipher-backend/.env
     networks:
       - geocipher-net
-    ports:
-      - "8000:8000"
     depends_on:
       - postgres
       - redis
@@ -29,12 +17,8 @@ services:
   postgres:
     image: postgres:18-alpine
     container_name: postgres
-    env_file:
-      - ./Geocipher-backend/.env
     networks:
       - geocipher-net
-    ports:
-      - "5432:5432"
     volumes:
       - postgresql:/var/lib/postgresql
     healthcheck:
@@ -49,8 +33,6 @@ services:
     container_name: redis
     networks:
       - geocipher-net
-    ports:
-      - "6379:6379"
 
 volumes:
   postgresql:

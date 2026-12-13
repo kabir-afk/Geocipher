@@ -1,0 +1,26 @@
+services:
+  frontend:
+    image: gc-frontend:v2
+    env_file:
+      - ./Geocipher-frontend/.env
+    ports:
+      - "5173:5173"
+
+  backend:
+    image: gc-backend:v2
+    env_file:
+      - ./Geocipher-backend/.env
+    networks:
+      - geocipher-net
+    ports:
+      - "8000:8000"
+
+  postgres:
+    env_file:
+      - ./Geocipher-backend/.env
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"
