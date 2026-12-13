@@ -1,6 +1,6 @@
 [submodule "Geocipher-frontend"]
-	path = Geocipher-frontend
+	path = Frontend
 	url = https://github.com/kabir-afk/Geocipher-frontend.git
 [submodule "Geocipher-backend"]
-	path = Geocipher-backend
+	path = Backend
 	url = https://github.com/kabir-afk/Geocipher-backend.git
