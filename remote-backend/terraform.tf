@@ -7,8 +7,8 @@ terraform {
   }
 
   backend "s3" {
-    bucket = "remote-backend"
-    dynamodb_table = "StateLockingTable"
+    bucket = "kabir-tfstate-v2"
+    use_lockfile = true
     region = "us-east-1"
     key = "terraform.tfstate"
   }
